@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Penny Pull (RPD) — QR verification walkthrough</title>
+<title>Penny Pull (RPD) — UI Stream Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,9 +24,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .pillbtn{height:34px;padding:0 13px;border-radius:10px;background:var(--surface);color:var(--subtle);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .pillbtn:hover{background:#E8EEF5}
 .pillbtn.on{background:#000;color:#fff}
-.pillbtn.rec{background:#DC2626;color:#fff}
-.rdot{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s infinite}
-.sq-rec{width:9px;height:9px;border-radius:50%;background:#DC2626;display:block}
 @keyframes blink{50%{opacity:.25}}
 
 .layout{display:grid;grid-template-columns:320px 1fr;min-height:calc(100vh - 60px)}
@@ -267,29 +264,50 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .btn-primary{background:#09090b;color:#fafafa}
 .btn-primary:active{transform:scale(.985)}
 .btn-block{width:100%;margin-top:auto}
+.rdet{margin-top:22px}
+.rdet-top{text-align:center;padding-bottom:14px;border-bottom:1px solid #eef1f6}
+.rdet-badge{display:inline-flex;align-items:center;gap:6px;background:#DCFCE7;color:#166534;border:1px solid #BBF7D0;
+  border-radius:100px;padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:.2px}
+.rdet-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pill-dot,#2FC97A)}
+.rdet-h{font-size:19px;font-weight:700;letter-spacing:-.2px;margin-top:11px}
+.rdet-s{font-size:12.5px;color:var(--sub2);margin-top:5px}
+.rdet-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #f4f6fa;font-size:13px}
+.rdet-row:last-child{border-bottom:0}
+.rdet-k{color:var(--sub2);font-weight:500;flex:none}
+.rdet-v{font-weight:700;text-align:right;word-break:break-word}
+.rx-unused{position:relative;z-index:2;width:1120px;display:grid;grid-template-columns:1fr 1fr;gap:0;
+  background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 44px rgba(2,11,30,.13),0 1px 3px rgba(2,11,30,.06)}
+.rx-l{padding:30px 32px 26px}
+.rx-hd{padding-bottom:16px;border-bottom:1px solid #e8edf5;margin-bottom:6px}
+.rx-t{font-size:21px;font-weight:700;letter-spacing:-.3px}
+.rx-s{font-size:13px;color:var(--sub2);margin-top:6px}
+.rx-row{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid #f1f4f9}
+.rx-k{font-size:13px;color:var(--sub2);font-weight:500}
+.rx-k code{display:block;font-family:'SFMono-Regular',ui-monospace,Menlo,monospace;font-size:10.5px;color:#9aa4b2;margin-top:3px}
+.rx-v{font-size:14px;font-weight:700;text-align:right;word-break:break-word}
+.rx-note{margin-top:18px;background:#F4F7FB;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;font-size:11.5px;line-height:18px;color:var(--sub2)}
+.rx-note b{color:var(--ink);font-family:'SFMono-Regular',ui-monospace,Menlo,monospace;font-weight:700}
+.rx-r{background:#0B1220;padding:22px 24px;display:flex;flex-direction:column}
+.rx-rh{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;color:#cbd5e1;letter-spacing:.3px;margin-bottom:14px;font-family:'SFMono-Regular',ui-monospace,Menlo,monospace}
+.rx-rh .dot{width:7px;height:7px;border-radius:50%;background:#10B981;flex:none}
+.rx-r pre{font-family:'SFMono-Regular',ui-monospace,Menlo,monospace;font-size:11.5px;line-height:19px;color:#CBD5E1;white-space:pre-wrap;word-break:break-word;flex:1}
+.rx-ack{margin-top:14px;font-size:11px;color:#64748B;line-height:17px}
+.rx-ack b{color:#BEF264;font-family:'SFMono-Regular',ui-monospace,Menlo,monospace}
+.ck{color:#F0ABFC}.str{color:#A5D6FF}.num{color:#FDBA74}.cm{color:#64748B}.mth{color:#BEF264;font-weight:700}
+/* dev console */
+.devpanel{width:812px;max-width:100%;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;display:none}
+.devpanel.on{display:block}
+.dp-h{height:40px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;padding:0 13px;font-size:11.5px;font-weight:700}
+.dp-h .ctx{font-size:10px;font-weight:600;color:var(--muted)}
+.dp-b{display:grid;grid-template-columns:1fr 1fr}
+.dp-c{background:#0B1220;padding:13px 15px;min-width:0}
+.dp-c+.dp-c{border-left:1px solid #1e293b}
+.dp-lbl{font-size:9.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#64748B;margin-bottom:8px}
+.dp-c pre{font-family:'SFMono-Regular',ui-monospace,Menlo,monospace;font-size:10.5px;line-height:17px;color:#CBD5E1;white-space:pre-wrap;word-break:break-word;max-height:230px;overflow:auto}
+@media (max-width:760px){.dp-b{grid-template-columns:1fr}.dp-c+.dp-c{border-left:0;border-top:1px solid #1e293b}}
 .caption{max-width:812px;text-align:center;font-size:11.5px;line-height:18px;color:var(--subtle)}
 .caption b{color:var(--ink);font-weight:600}
 .caption code{font-size:10.5px;background:#fff;border:1px solid var(--border);padding:1px 5px;border-radius:4px}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:#0B1220;color:#fff;font-size:12px;padding:12px 14px 12px 16px;border-radius:10px;max-width:520px;line-height:18px;opacity:0;pointer-events:none;transition:.22s;z-index:200;display:flex;align-items:center;gap:14px}
-.toast .tbtn{background:#fff;color:#0B1220;border-radius:8px;height:30px;padding:0 13px;font-size:11.5px;font-weight:700;white-space:nowrap;flex:none}
-.toast.show{pointer-events:auto}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-body.recmode .topnav,body.recmode .rail,body.recmode .caption,body.recmode .devlbl{display:none!important}
-body.recmode .layout{grid-template-columns:1fr;min-height:100vh}
-/* film mode: one device at a time, edge to edge, no demo chrome in the frame */
-body.recmode .stage{min-height:100vh;justify-content:center;align-items:center;padding:0;background:#0B1220;gap:0}
-body.recmode .scene{width:auto;max-width:none;padding:0;display:flex;align-items:center;justify-content:center}
-body.recmode .winbar{display:none}
-body.recmode .desktop{width:auto;border:0;border-radius:0;box-shadow:none;background:transparent}
-body.recmode .phone{position:relative;right:auto;bottom:auto;opacity:1;pointer-events:none;
-  transform:scale(var(--pk,1));transition:none}
-body.recmode.film-desktop .phone{display:none}
-body.recmode.film-phone .desktop{display:none}
-body.recmode .recbar{display:flex;opacity:0;transition:opacity .2s}
-body.recmode .recbar:hover{opacity:1}
-.recbar{display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:210;gap:8px;align-items:center;background:#0B1220;color:#fff;padding:7px 9px 7px 14px;border-radius:100px;font-size:11.5px;font-weight:600}
-body.recmode .recbar{display:flex}
-.recbar button{background:#fff;color:#0B1220;border-radius:100px;height:26px;padding:0 12px;font-size:11px;font-weight:700}
 @media (max-width:1320px){.scene{width:700px}.dscreen{height:437px}.dpage{transform:scale(.547)}.phone{width:262px;height:536px;right:14px}}
 @media (max-width:1120px){.layout{grid-template-columns:1fr}.rail{border-right:none;border-bottom:1px solid var(--border)}}
 @media (max-width:760px){.topnav{padding:0 14px}.brand .sep,.brand .ctx{display:none}#playLbl,#recLbl{display:none}
@@ -349,7 +367,7 @@ body.recmode .recbar{display:flex}
     <span class="sep"></span><span class="ctx">Penny Pull / Reverse Penny Drop — QR verification</span>
   </div>
   <div class="topnav-right">
-    <button class="pillbtn" id="recBtn"><span class="sq-rec"></span><span id="recLbl">Record walkthrough</span></button>
+    <button class="pillbtn" id="devBtn">Dev console</button>
     <button class="pillbtn" id="playBtn">
       <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>
       <span id="playLbl">Play walkthrough</span>
@@ -357,7 +375,6 @@ body.recmode .recbar{display:flex}
   </div>
 </div>
 
-<div class="recbar"><span class="rdot"></span><span>Recording</span><button id="recStop">Stop &amp; save</button></div>
 
 <div class="layout">
   <aside class="rail">
@@ -406,11 +423,16 @@ body.recmode .recbar{display:flex}
       </div>
       <div class="phone" id="phone"><div class="notch"></div><div class="pscreen" id="pscreen"><div id="pview"></div><div id="pfx"></div></div></div>
     </div>
-    <p class="caption" id="caption"></p>
+    <div class="devpanel" id="devPanel">
+      <div class="dp-h"><span>Developer console</span><span class="ctx" id="dpCtx"></span></div>
+      <div class="dp-b">
+        <div class="dp-c"><div class="dp-lbl">Request payload</div><pre id="dpReq"></pre></div>
+        <div class="dp-c"><div class="dp-lbl">API output</div><pre id="dpRes"></pre></div>
+      </div>
+    </div>
   </main>
 </div>
 
-<div class="toast" id="toast"></div>
 
 
 
@@ -933,7 +955,7 @@ root.PayFX={create:create, palettes:PAL};
 var ICN = {"ic_phonepe": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAuCAIAAADY27xgAAAFkklEQVR4nM2YXWwUVRTH/3dmZ2e/umyXlVaQxdaGtDVobUJNsJiITdOEVORJgyFogj4YRKIvJCgvPogmGgkJ+oARAkFNFJuSIALRqAX5MBQNFigLyMbSIst2u98znZnrw7S77e69s9NSEv9Pzdy75/56z7nn3HMJpRT/Dzlm9zNKoerUMIhOoRugFIRAFCASCAJ1ioSQ+4yiG1A0qoxD1SeQeKiyA7KDyBIE20zEpoM0A+k8VTS7dgtySfDJRBTmAkU3kFaQH7+nkHI7idcJa6AKKIqGRHZu4poQ+F1wSVyHWaGk8jSrzglGUT6ZeOWZoFCKRJZOxuYcyyURvwvlR4ztvbEc7hMHgPw4Hcsx/n/GrqQVZJTK8RG7mYxejI1E4ol/M6lYjhqYv8i37Nm6xpWL7AD5ZHjlaTtTimInTvuP3vjp8z9v30gwR90+52OdDz/1YlNNfcDaTsBD5Cl5bRqKQRFLWx2p4cH4V+/2jVwbtV7DVEtXXdfrrdULfbwJAkHIV8zL01BSeWRVLsjP+/86svN3OxAFOZziKzs7GpbX8iZ4Zfgm3VQMW4NacfR8eLqcI9wUfP6NlnBTkPcrTdW/ePNE5NwIb0JWRWEriruSzNMcJ4uc/nbwu/d/K/nY2hHevHsVgGxS3b6mNzaU5q0nyeKmfatrG6qZo16Z+GSgsCuUgscRiyYPf3S2/Pv5E9E9W/sAePzOzbtXefxOHsq4ou9968dckr1AwRUTKIrGdc03753SOEmm71DEpAk3BTfuaOdZADB6K/3DZ+eZQ5RO5LACCtvE4KlbN/pvW6xRoGntCK/b1mYx81xPJJNQmEOqNgVF5aCc6bliYb2EpnNDc+eG5sa22tAixgHWVP3k15eYFsyyTyiluoFYmu2gbSsOlHtn7+DLFfm2r+mNXoqXfHxwaXDLwW7m/AVVRACgc+IkevEOM0qil0vXKBcziocH45nRPHO+TuEAYBhslrv/sM/n9ud6Mbk3Pbsu9Oy6AKDxydqt+7sA7Fh/9PIZbiIZvppoaGNkPN2AAMCg7OvM6FCKZ3HWyibZkUspBJOIKVs30hkql2JnF82gAgAHZ0WLrDVr8Ww6BAgACGHHSlXQPWvTPAVqvMzvgkAcAESBMDuaJS0LLIxGL8fDjcH2tQ3RgXhsKN2+tsEOSmhxFRvFbMl4XZM3INfUB25fTzBHj+0d2Lij3eN3bvzAKuVPVX1rrXse+5Itmg4SBS7N4511PLtmki2E4V1+ZS6opYttTRRAyGSjKkvsyrzypeZfvxzIjbFPYN+hSN+hiPl3Ia/w5AnIrasfYQ6ZzdHE4ZEd7G1xuh2dr7VYLGBfz2xYJskiBwVTURiNiakVLzTWPVFTcaUs5zpi6qHm0NPrH2UOicJENine4jIKTbP9gFQs98m63nScXT4Kau0Ih5uCx/YNlGAFar2bD3R7A+yA9buI2zkdBcCdFOWUI4wOp/dsOh67mbSmKVdNXeDVTzurQuwU5RAw3zfhjmkoORXJPPc6l0+pB9/55crJIfscy9c0dL/dJnsk3oR57mJDX9qSxdKUV5JM9R+5fvjjs7z7WEELlwZXb1nOLMIFSSKC3mKElqJoBuKZCm8umqL/cfzv/u+vXT0zXDIUWuJfsuyBls76pSsWWrMSgvneaQWX0TOrOkYz9p6iFH0kMqrmdUGAL+QOLfbb+ZXJUe0h0vSjzX7UyI/TsZxNs7NRtZc4y1IM96lH0ehYDnP+kioQBMr2owIKAN1AIgeNd/WduSQRAQ/h1bsKb3GUIqPSrGr3IZMnQuB1lj6ozAzFlEGRVpDjN/fWckvwubibMTMUU5qBjEIVzW4AEQKXRDwSHOwieA8oBakaVTSM69ANlBQKgcAhEkmE7AAzNucYpUQmkEAqvBBX1H+doG2oEqv50AAAAABJRU5ErkJggg==", "ic_gpay": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAuCAIAAADY27xgAAAFT0lEQVR4nM2YW2gcVRjH/9/M7M5eJptNk2wbqZcUeomKSEWxL9YKXtAWMS+9WJ9Uqg8+iLbFB/GCD76oL4oU1KI+VPsQhNDWWjFtRbBiY6nWJIUSKk2xSSDZzO7MzvXzYTZ7mczM7qZZ8P+ynLPnfOc353zn+845xMz4f0haXjdmmA67LjkMxwUziCAKEAmCwHGRiNqM4rgwbDYsmE4ZKQxVliBLJMcgNM1ETS6Q7aJQYsNu1m5FiRgUmURhJVAcFwUDJeumXCoZp3Qc0UANUAwb89rK+DURMgkkYqELFoWillgzVwSjKkWmtNwKCjPmNV70zRVWIkaZBJZuseDVy+toEweAksV5PeD7A1AKBgy7vXHPsFE0/EP4UQIbtUMFA77QUIfiMgKnrk1a0OsctS7aFg0sIyP9cH1kaHL4ijoJYHUi9/jaR565Y7sipRt2dBlFkxW57MDVHeQyZtTWQAp28a3z71+c+8tXr0jp59bvGrx9e0MLROhVygmrirJQYr3FKPLauTeXclS0mtMHcoP33DcYbSQtkyLXoDBjuokpOT3uzCxwb4Ye3iQOXR3+dOyL6PY51X5sLvPEk2+sXnt3WBsi5DqoilKyOK834Dh8xjx+sez0PR18Y9WHanw0rPG6UuLdock1qg1AlQVl76vYvjuscVea4uIiSl7nkhXFcWnKfXuo5Ku0kmNa30csFv0cUu6Dz/7oMNzaSn5qF154PdC4t0blzWw2yv5HzwWQxvSB5OzepfX7rbNdXX4+OvYNTV8PNO6lfQGA48KN9JPT487fU8GJQNIGfDU75H+29E5knx+TN8z7/uKfhgONeOdAAYATyaEZOPpr6NZy5Ku1RYWs/Up5T6UevRZl12fHQ3Ej52T4ghkRb4yu72uLzyavZKi8lGLW/wGkZEJRXA+FQ48z0yqfuBDqR2bmrJ0cqxT7BO3l1ETVej7u7/DA1jBTiwvkhjXAsVGrGLI4LGh691BtzQHlz9pi6bdcXYf7H+LcLWED2S4LAKTwI+fkbChmKXuCpZlKcXNsdlv836rpG0ndhxKykz1JAiQARKGuEJYKHGnWzJ6srTmo1GUA7dSttUXe+SLCpwSAIJAAQAy/qySXLLenUu/XtZFtT+LKRjFfKRoTneZVpcrRu4Z27IngACB4cSXi1tTfE7B4lLpsKb9XigpZL6UnahtoP9ZNCe3ex+mOaBRRgFD+CaHZ+WA8tWRiDq77cl9qXCELQJ+gfZ79pbKBAWg/9znz1T5852betqMhB9FiDoo4IZwedz45ZdTVbFGCmwKO0zN/aAPPLWarlIL3DnH/xmgULweVUaKvXpem3I9PGbOLgS4CRe0/bCQG+cghTF6mtILd+xpyAOhWSBJqjk7TaoM767fnzOOjqmYnj2y+q68+3nsyla35TSMNB/ZJFNCj1JxXABQNLhiRnQBdy3918nynPfpK/wHfXyx05gdGrOS9raJkEuTt07rb4YzK0Sna07Wpse6Zd26zj9ZyLKz/zuwIjethkgR0K0uO2QB0EwulZk/acfWMpI4AcOV+M/u0K2Zb5QDQmaxe6P135tkCR6SklVVMxKp0NYr4I1g2tZy3q2WICJ3JupH8KJKAbKrtLEToSvmfogLielxEZ7K9KNkUxUR/ZehTj2FzXl/OvTVaAgVzRKEAcFzM67Cjj76tKCYim6KwfNfgLY4ZRZM1s9mHzDARIR1HWo7ywqbGcBkFA7q5TJpkDEoidDJaQ/FkuygabNjNOhAREjFKxSAFecZNoVRk2mzYsJyAu5xAkESKiZAlBPrmCqP45AEJ1OCFuKH+A94PXOTApBXoAAAAAElFTkSuQmCC", "ic_paytm": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAuCAIAAADY27xgAAAET0lEQVR4nM2YTWzcRBTH/zO2117b2W5JpGYpvbTJpQ0p7YGqpSrlAlHgAhWKOCRFqlIJIYh6gktPnHIKH6pyiJAquBRQ4BQJcQChqghxCESFSnQThETb3UITkuyH1157hoN3vbtee7PZeBP+p/F4xvPzvDdvZh7hnOP/IbGzbpzDcjhjxOFwGDgHIRAoBAJKeUwghHQZxWEwbW6WYTkVpDBUWYQsElkCbZuJtGkgmyFf4qbd7nc9KRJ0mQg0ChSHIW+iVN6RS8VjRIuhNdAWKKaN9WI0fk0IEgoUKdRgrVByJV60IsGoSZeJJm8HhXOsF3nVNyOWIpGEguYlFmy9DQNd4gBQKvMNI+D/A1DyJky7u3HPtFEw/UP4UQIbdUN5E77Q0IDCOAKnrkvaNBoctQGlYGI3dyTGUbBq49H6F0Vrt7fGolX7+RpKfldcxCfOUaiGLupVGVFHszblmaKC0u3V20KcV2KYh7JXJABg2XUoVnQomw4+e7S9z7nbPgXgMLCI7POXyV//3bjxd3lbvdxzoAjAaeJIL98bvzztPV5588LYhfNz1xc+/uRrAKkDj119Zzy9cm/m2vyliZHzZ4+PX54+MTww/t5br9wpul1evmOM9opX/zSHVPprkQEY6xPd2frgiDLW5z89OhwUAGuak1y+VP84c20eQKJHcx8zD9fmri9s5gqBjT2tlxkAlwOoWW1qJaC9w1wUHnqc+fHbj7zyiy+cmp15e/LiaFjjMz30y6MqgNM9wldH427l5AHJrTwWp9lTeljfqoFYWAP8vJR2C5ns6sTkdK5geK8eT/UBuHnrdja7FtofSIheodWB22acAhDDj5xvXPkQgK4pi0vLuYIxePjg6PNPu69OHh/QNeXuyv2Fb35qMUabEikoAEKC14+uKSeGB86dGZqdmXqQeQTg3NknXxo57b5N9fd+OvfupYkRD24nopSIAARKAm80g0eemH1/yi3fXbkP4PP572/euu01uPHFd+k/HmSyqxGguHGl+dbUoyu+mmefGR48fDBXMFwmj29xKZ15uKZrymuvPufrkpTauPxUJdDqMfufHPet6MVfllP9+1P9vS36Z7Krmey/AE4+NeBV/pBjh2LkkEzc8pBKE0Kt8rciA3BMbaAUKPp0UkHZLPG92pkBaDLR5eoeJLdcad2WIgGooQRcTHZHAq1Ek5rNtNjeoGixyhzUocik/QREVBIp4tUpaPBkXd5tlvr7cwNKfKu8Q7SShIbEgn/kpNpJ7qoDEYJ98YaR/CgiRVLtOgsh2K/6U1EB9ogJ2BfvLkpSJZLgrwxN9Zg23zCiv7dSEszRCgWAw7BuwG4++nYqSUBSDQ0ZW+TiOEfB4kWr3URmmAiBFoPWMli0NQbjyJswOr3cxyXoytbxcxu/azMUTG7a7ToQIVAkokoQgzxjRyieLJubNspOwF2OEogCkQTIIgJ9M2IUn1wgSnYaqf8DYu/IhZkN7FAAAAAASUVORK5CYII=", "ic_bhim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAuCAIAAADY27xgAAAEHUlEQVR4nM2Yz28bRRTHv29217v2Ok74JUElThSkppceOAASqsQlzY0DokcQnHLpGZU/oOLCIT0Teo64IbUuOZG0UbmUoBIX4ST8SGiCWuHE8a/d7M7jsPba3qztnbWD+F48O+uZ/eybt/PmPWJm/D+kpxvGDNdnKcln+BLMIIImoBGE4IxGRGeM4ks4HjsncP020iBUU4epk2lAJGaihAvkSdRa7HhJ5w1lGcibpIlJoPgSNQetk7FcKpshO4PhQCNQHA+Hjcn4NREKFixj4IINQzluccOdCEZXeZNsUwWFGYcN7vjmhGUZVLBw+hOLX72jJs6IA0DrhI+aMe8fg1Jz4Hhnu+85HupO9BFRlNg/DRE1j9LR1BxEtoY+FMmINd0Q8d0vQ5qtp+U7pTvJx1abfY7ah1J3oByRSity7augubG3cWt9KflQyai73eeJ3hsNVxGksovKHq0tBYZZ/XX1oHqgZJiG2335LkpNxUUC0eZ3ANCqBob56a8NAEqGYUa9s3WJsKupvptxeb3NtLZ073ExaKsbhvtQUn69pZV2o1Xd3/g27FY1TLCHhSjqHNsPeq/mH39vZ3JBW9UwrteD4qZAedT3sHyz+sH0q+GlkmGCsC8A+BIyxfrs/BDp+LD8IJ1hgnOgAOCn4KjsYr8U6RvHMH6AIlPYpN9RQo1jGAFAsvKZmLfWY/tTG6azQFKVBLS5MuhWgbvTHbeOD6r7SSb0JAsAeoIzcB/Hk020qrG3bs9evvmsHLTtjL149ebLhVeSzKkL6ACI1HxF/nw3dkVvz17+ovJ70H7txfOLVxfz5lTCOYUgHYAmaHBGE6etGJ/9+o23b6XlACCClCx51oTgrPRbFOXGhXeLh3+m5gCgCYj2T3KanVMcl+bG5yDqJKqmkTQyy0fFXuwbl+aKf/8StOcuXLn23jVVDqCdHHVQdGomOzdRuN9bU9+8+X5xezXkuD7/uSpEBwUIw6GpxyQmMarsorIXcNDC8kP2x+fQRHs36W4pdmb0sPaxzZqihWU+d/H+zv0xOQDYmbYNukUN26SGy8PDEZfXQ45722sAPnrr40/e+TQ1hy6Q7Zigr76SN6naGsbCT0piYZnPXQTw4x8PP7tyfX52PjUHgN78OZozP6vxwJBU2SWrwNnp4Grrafn8S6+Pw2FoeN7uemgUxZP4p/5f1OeI8ILdVwKKRkJdYCanXkdT53guFy1FxQTljIbp7NmizOTI0KKdA0s9jsdHTfW8dZQExXMMQwHgSxw24aU5+sbL0DCTo0HxbkQtjhl1lxtu0kLmIBHBzsA2h3lhomdIRs1BwiB1WlkDeWugMdRQAnkSdYcdL6kDEcEyKGdAj/OMsVBCuR47Hk78mFxOEHSNDA2mjljfnDBKRAGQoBEV4pH6F6eHAYvtc/3wAAAAAElFTkSuQmCC", "ic_cred": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAuCAIAAADY27xgAAAEtklEQVR4nM2YPUwjRxTH/7Nre30Y2T6luSLGp2uTkCjSNQ4WBKVIdEiJaCyZAoiUk7gU3EmWAkXidClS0RzFSYErDomGEMknGkSIHNEgITBQ0JDz0XC5hNsFf+2yO5Ni7fXZ7JeNLeWvaTx+M/PbN29m3gxhjOH/IU97zRiDojFKicagUTAGQsBz4Ak4jvl4QkiXUTQKWWXyJRStimSFKnggeIjgBeeaibicIJWiUGGy6rZfQ34vegXCc51A0SgKMiqX1wqpGz4S8MEeyAFFViGWOhPXhCDoh99rOWF2KBcVVlI6glFXr0ACQisojEEssVpsdlh+Lwn6cXWJmc+eVEaXOABULplUNvl+E5SCDFnt7r4nqyjKzUM0o5gadUMFGU1bQwMKZTB1XZd0Xm4I1IbdtijDdD2d5F+cnOSvM2okEo1EbzdVUoaiwnqFWgCzmjTKTiVqWj6/9+V1OACkZtKmPb86p5RWAepeKViHyLkkxgYGV57/3h7H6L1Prf5iDEUFvQJgTBBjKLeym0mieHiwZ28TDIbe7//IsatSbY6qKK2u3sP93dGRYUezlcxGLD5kb8MYFA0+vo7SEgli8aFTidrb3Aq5OI4BAIoKH19bzErrp38HpR/7HACNgrqbn7XM6q0QZ1NsItRGeh7oAaC5jpPD/b1IX3Tu8YKVQTAUbgNFZ/AAoC59AgCI9N12jMR2UKiOwoh1ltq+HOP6bTFWi5VWJYni1p9/tNzMWiplHACP20VX1+H+bnsRaiUPBw4AIV05jUdHhg9yuy6NOY5wAHj3d5VWtJXdPJdEtyj6vtI2yfLS06aaJ/Nza5nVNrri9QniuZZpYvGh1Ex6emrys/jHW9lNAGuZ1bv9d37+6ceTly/a4CCktvELXldtgqHQ4cGe7ozUbHo7d/xuJDo6Mny3/87k2Gjsk8Ht3F/3HzyEmcNspF+Oqseh4CFlxTl4E8mJk5f56anJ5aWnqe9+iMWHFpd+3cpurj3/LZEc11OCrezm9LdfS+Kb1Eza5Wbo1x1hZHGvzs1TOD2LC4XDc/ML+s/t3LGe130x8tV27tgwW8/u6GMnkuNG/dz8QigctsriTiX6+qKaxtVRChVLlKP82TdT0wBi8aGVzIZeuZLZiA0MArj/4OF6dicxNgEgNjC4nt3RDRaerej5bGomfZQ/s+q8JLNmFMbY39aO0Z2RSI7rQPWPfvxLpC8KINIXbaC84h7T8k/NJc0oJdky0zaK4YzE2ITxrQbEdu74qntsSlmxQGGMvb5waFx3fl80FA6nZqvOP8qf6WvnvQ8+NMjsy78F+vbQzdd3leKs6PZ9bvnZ4vezjwghieTE8tJiMBhKzaR1rziKELwTaHgCMnlJUDS8Kbo9lSRRfDI/t7y0mEhOpGbTLlsRgps9xMs3Vpp6oHLJpLLLbtvRzQDx8c2Vlk89ssqksvm99TriCMJX/OGAAkCjEMtQ3ae+TvLyCPcQq/PO4S2OMRQVVlLcPmRaiRAEfAgIdqeuqzEoQ0GGm0PKVDe86PVbOqM1FF0qRVFmsuo2gAiB30t6vPCYRca1UAwpKpNVXGomdzmOwMMTLw/BA9PY7DBKk3Qgjji8EDvqP8SKDX23kjkEAAAAAElFTkSuQmCC"};
 var QR = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 49 49\" shape-rendering=\"crispEdges\"><path d=\"M0 0h7v1h-7zM9 0h4v1h-4zM14 0h1v1h-1zM17 0h1v1h-1zM19 0h1v1h-1zM24 0h6v1h-6zM32 0h3v1h-3zM36 0h2v1h-2zM40 0h1v1h-1zM42 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM12 1h2v1h-2zM15 1h1v1h-1zM18 1h7v1h-7zM28 1h1v1h-1zM30 1h3v1h-3zM34 1h1v1h-1zM36 1h5v1h-5zM42 1h1v1h-1zM48 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM13 2h3v1h-3zM18 2h2v1h-2zM22 2h1v1h-1zM24 2h2v1h-2zM30 2h1v1h-1zM32 2h2v1h-2zM35 2h1v1h-1zM39 2h2v1h-2zM42 2h1v1h-1zM44 2h3v1h-3zM48 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM14 3h2v1h-2zM21 3h3v1h-3zM26 3h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM34 3h4v1h-4zM39 3h1v1h-1zM42 3h1v1h-1zM44 3h3v1h-3zM48 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h1v1h-1zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h9v1h-9zM29 4h2v1h-2zM35 4h1v1h-1zM37 4h1v1h-1zM42 4h1v1h-1zM44 4h3v1h-3zM48 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h2v1h-2zM14 5h4v1h-4zM20 5h3v1h-3zM26 5h2v1h-2zM31 5h1v1h-1zM33 5h2v1h-2zM37 5h2v1h-2zM42 5h1v1h-1zM48 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM38 6h1v1h-1zM40 6h1v1h-1zM42 6h7v1h-7zM8 7h1v1h-1zM10 7h2v1h-2zM14 7h1v1h-1zM18 7h3v1h-3zM22 7h1v1h-1zM26 7h4v1h-4zM32 7h1v1h-1zM40 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM11 8h1v1h-1zM13 8h4v1h-4zM18 8h3v1h-3zM22 8h5v1h-5zM29 8h3v1h-3zM35 8h2v1h-2zM40 8h1v1h-1zM42 8h5v1h-5zM2 9h3v1h-3zM8 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h2v1h-2zM20 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM27 9h5v1h-5zM33 9h1v1h-1zM36 9h2v1h-2zM39 9h2v1h-2zM44 9h4v1h-4zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h3v1h-3zM12 10h1v1h-1zM14 10h1v1h-1zM17 10h2v1h-2zM23 10h1v1h-1zM25 10h2v1h-2zM32 10h11v1h-11zM48 10h1v1h-1zM0 11h3v1h-3zM5 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM27 11h2v1h-2zM31 11h2v1h-2zM37 11h3v1h-3zM41 11h1v1h-1zM43 11h2v1h-2zM5 12h3v1h-3zM10 12h1v1h-1zM14 12h2v1h-2zM19 12h1v1h-1zM24 12h2v1h-2zM27 12h1v1h-1zM29 12h3v1h-3zM35 12h2v1h-2zM38 12h1v1h-1zM41 12h1v1h-1zM43 12h1v1h-1zM45 12h1v1h-1zM48 12h1v1h-1zM1 13h1v1h-1zM3 13h3v1h-3zM7 13h2v1h-2zM10 13h1v1h-1zM12 13h5v1h-5zM21 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h2v1h-2zM35 13h2v1h-2zM39 13h1v1h-1zM41 13h2v1h-2zM47 13h1v1h-1zM0 14h4v1h-4zM5 14h6v1h-6zM12 14h3v1h-3zM18 14h2v1h-2zM26 14h2v1h-2zM30 14h1v1h-1zM33 14h1v1h-1zM35 14h2v1h-2zM38 14h4v1h-4zM43 14h1v1h-1zM46 14h3v1h-3zM0 15h2v1h-2zM7 15h5v1h-5zM17 15h1v1h-1zM21 15h1v1h-1zM25 15h1v1h-1zM30 15h1v1h-1zM33 15h3v1h-3zM38 15h2v1h-2zM44 15h5v1h-5zM1 16h1v1h-1zM4 16h4v1h-4zM9 16h4v1h-4zM14 16h5v1h-5zM20 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM33 16h2v1h-2zM37 16h1v1h-1zM42 16h2v1h-2zM46 16h3v1h-3zM2 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h3v1h-3zM20 17h1v1h-1zM23 17h3v1h-3zM30 17h1v1h-1zM33 17h1v1h-1zM35 17h2v1h-2zM42 17h4v1h-4zM47 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM6 18h2v1h-2zM9 18h3v1h-3zM17 18h1v1h-1zM20 18h1v1h-1zM24 18h4v1h-4zM29 18h2v1h-2zM34 18h1v1h-1zM36 18h4v1h-4zM45 18h1v1h-1zM2 19h1v1h-1zM4 19h2v1h-2zM7 19h2v1h-2zM10 19h3v1h-3zM15 19h2v1h-2zM19 19h2v1h-2zM24 19h1v1h-1zM29 19h4v1h-4zM36 19h1v1h-1zM39 19h1v1h-1zM42 19h1v1h-1zM44 19h1v1h-1zM47 19h2v1h-2zM0 20h2v1h-2zM4 20h1v1h-1zM6 20h2v1h-2zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM19 20h7v1h-7zM27 20h1v1h-1zM30 20h5v1h-5zM36 20h1v1h-1zM40 20h1v1h-1zM45 20h2v1h-2zM48 20h1v1h-1zM1 21h2v1h-2zM13 21h5v1h-5zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h2v1h-2zM27 21h5v1h-5zM35 21h3v1h-3zM39 21h1v1h-1zM42 21h4v1h-4zM48 21h1v1h-1zM1 22h1v1h-1zM3 22h6v1h-6zM14 22h1v1h-1zM16 22h11v1h-11zM28 22h1v1h-1zM30 22h1v1h-1zM33 22h2v1h-2zM36 22h1v1h-1zM38 22h1v1h-1zM40 22h6v1h-6zM47 22h2v1h-2zM0 23h1v1h-1zM3 23h2v1h-2zM8 23h1v1h-1zM10 23h1v1h-1zM14 23h2v1h-2zM21 23h2v1h-2zM26 23h3v1h-3zM32 23h1v1h-1zM35 23h1v1h-1zM39 23h2v1h-2zM44 23h1v1h-1zM47 23h2v1h-2zM0 24h3v1h-3zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h2v1h-2zM12 24h2v1h-2zM16 24h1v1h-1zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h3v1h-3zM35 24h2v1h-2zM38 24h3v1h-3zM42 24h1v1h-1zM44 24h1v1h-1zM47 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM4 25h1v1h-1zM8 25h1v1h-1zM10 25h3v1h-3zM15 25h2v1h-2zM18 25h2v1h-2zM21 25h2v1h-2zM26 25h2v1h-2zM29 25h2v1h-2zM33 25h1v1h-1zM35 25h3v1h-3zM40 25h1v1h-1zM44 25h1v1h-1zM46 25h2v1h-2zM2 26h1v1h-1zM4 26h7v1h-7zM12 26h8v1h-8zM22 26h5v1h-5zM29 26h1v1h-1zM31 26h2v1h-2zM34 26h1v1h-1zM36 26h1v1h-1zM38 26h1v1h-1zM40 26h7v1h-7zM48 26h1v1h-1zM3 27h2v1h-2zM10 27h1v1h-1zM12 27h1v1h-1zM16 27h3v1h-3zM20 27h4v1h-4zM25 27h1v1h-1zM27 27h2v1h-2zM30 27h4v1h-4zM37 27h2v1h-2zM41 27h1v1h-1zM43 27h2v1h-2zM47 27h2v1h-2zM2 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM14 28h4v1h-4zM23 28h2v1h-2zM30 28h2v1h-2zM33 28h1v1h-1zM35 28h2v1h-2zM38 28h3v1h-3zM43 28h1v1h-1zM47 28h2v1h-2zM0 29h1v1h-1zM2 29h1v1h-1zM7 29h2v1h-2zM11 29h6v1h-6zM18 29h5v1h-5zM24 29h1v1h-1zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h2v1h-2zM36 29h1v1h-1zM38 29h1v1h-1zM41 29h2v1h-2zM45 29h3v1h-3zM6 30h1v1h-1zM9 30h4v1h-4zM14 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM23 30h3v1h-3zM28 30h9v1h-9zM42 30h1v1h-1zM44 30h5v1h-5zM2 31h1v1h-1zM4 31h1v1h-1zM7 31h1v1h-1zM10 31h4v1h-4zM15 31h2v1h-2zM18 31h3v1h-3zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h2v1h-2zM29 31h1v1h-1zM35 31h1v1h-1zM37 31h1v1h-1zM39 31h1v1h-1zM41 31h2v1h-2zM44 31h4v1h-4zM0 32h2v1h-2zM3 32h2v1h-2zM6 32h2v1h-2zM9 32h1v1h-1zM12 32h2v1h-2zM15 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM24 32h3v1h-3zM28 32h1v1h-1zM33 32h1v1h-1zM39 32h2v1h-2zM42 32h3v1h-3zM46 32h1v1h-1zM48 32h1v1h-1zM0 33h3v1h-3zM4 33h2v1h-2zM9 33h2v1h-2zM12 33h5v1h-5zM18 33h1v1h-1zM23 33h1v1h-1zM25 33h1v1h-1zM27 33h3v1h-3zM31 33h4v1h-4zM36 33h1v1h-1zM38 33h2v1h-2zM42 33h2v1h-2zM45 33h3v1h-3zM1 34h1v1h-1zM3 34h1v1h-1zM6 34h3v1h-3zM10 34h2v1h-2zM13 34h1v1h-1zM15 34h2v1h-2zM18 34h6v1h-6zM28 34h1v1h-1zM30 34h2v1h-2zM34 34h9v1h-9zM44 34h1v1h-1zM0 35h2v1h-2zM3 35h1v1h-1zM5 35h1v1h-1zM7 35h2v1h-2zM14 35h4v1h-4zM19 35h1v1h-1zM21 35h1v1h-1zM24 35h4v1h-4zM30 35h1v1h-1zM32 35h5v1h-5zM43 35h1v1h-1zM45 35h1v1h-1zM47 35h2v1h-2zM1 36h3v1h-3zM6 36h3v1h-3zM14 36h3v1h-3zM18 36h1v1h-1zM20 36h1v1h-1zM23 36h1v1h-1zM25 36h4v1h-4zM30 36h2v1h-2zM35 36h1v1h-1zM37 36h1v1h-1zM39 36h1v1h-1zM41 36h2v1h-2zM44 36h1v1h-1zM46 36h1v1h-1zM48 36h1v1h-1zM0 37h1v1h-1zM2 37h1v1h-1zM5 37h1v1h-1zM9 37h1v1h-1zM12 37h2v1h-2zM18 37h2v1h-2zM21 37h2v1h-2zM24 37h2v1h-2zM27 37h1v1h-1zM29 37h2v1h-2zM32 37h1v1h-1zM36 37h1v1h-1zM41 37h3v1h-3zM47 37h1v1h-1zM1 38h1v1h-1zM5 38h3v1h-3zM9 38h1v1h-1zM13 38h2v1h-2zM17 38h1v1h-1zM20 38h1v1h-1zM22 38h3v1h-3zM26 38h4v1h-4zM31 38h4v1h-4zM36 38h5v1h-5zM42 38h2v1h-2zM45 38h1v1h-1zM48 38h1v1h-1zM1 39h3v1h-3zM15 39h2v1h-2zM18 39h2v1h-2zM21 39h1v1h-1zM23 39h1v1h-1zM25 39h1v1h-1zM27 39h4v1h-4zM33 39h1v1h-1zM38 39h1v1h-1zM40 39h2v1h-2zM43 39h1v1h-1zM47 39h2v1h-2zM0 40h3v1h-3zM6 40h1v1h-1zM8 40h1v1h-1zM11 40h3v1h-3zM15 40h3v1h-3zM20 40h7v1h-7zM30 40h2v1h-2zM33 40h5v1h-5zM39 40h10v1h-10zM8 41h3v1h-3zM12 41h2v1h-2zM17 41h3v1h-3zM21 41h2v1h-2zM26 41h1v1h-1zM29 41h2v1h-2zM33 41h1v1h-1zM37 41h1v1h-1zM40 41h1v1h-1zM44 41h2v1h-2zM0 42h7v1h-7zM10 42h3v1h-3zM14 42h5v1h-5zM20 42h3v1h-3zM24 42h1v1h-1zM26 42h1v1h-1zM34 42h7v1h-7zM42 42h1v1h-1zM44 42h3v1h-3zM48 42h1v1h-1zM0 43h1v1h-1zM6 43h1v1h-1zM8 43h2v1h-2zM11 43h1v1h-1zM16 43h4v1h-4zM21 43h2v1h-2zM26 43h5v1h-5zM32 43h1v1h-1zM34 43h1v1h-1zM38 43h3v1h-3zM44 43h2v1h-2zM0 44h1v1h-1zM2 44h3v1h-3zM6 44h1v1h-1zM8 44h3v1h-3zM14 44h2v1h-2zM17 44h1v1h-1zM19 44h1v1h-1zM21 44h6v1h-6zM30 44h1v1h-1zM33 44h4v1h-4zM38 44h10v1h-10zM0 45h1v1h-1zM2 45h3v1h-3zM6 45h1v1h-1zM8 45h1v1h-1zM12 45h3v1h-3zM21 45h3v1h-3zM25 45h2v1h-2zM28 45h1v1h-1zM32 45h1v1h-1zM35 45h2v1h-2zM38 45h1v1h-1zM40 45h2v1h-2zM44 45h1v1h-1zM47 45h2v1h-2zM0 46h1v1h-1zM2 46h3v1h-3zM6 46h1v1h-1zM8 46h1v1h-1zM11 46h1v1h-1zM14 46h1v1h-1zM18 46h2v1h-2zM21 46h2v1h-2zM24 46h1v1h-1zM26 46h2v1h-2zM29 46h1v1h-1zM31 46h3v1h-3zM35 46h1v1h-1zM38 46h2v1h-2zM41 46h2v1h-2zM46 46h3v1h-3zM0 47h1v1h-1zM6 47h1v1h-1zM9 47h1v1h-1zM11 47h1v1h-1zM13 47h3v1h-3zM17 47h1v1h-1zM21 47h2v1h-2zM25 47h2v1h-2zM30 47h3v1h-3zM35 47h1v1h-1zM39 47h1v1h-1zM42 47h1v1h-1zM44 47h2v1h-2zM48 47h1v1h-1zM0 48h7v1h-7zM8 48h1v1h-1zM10 48h7v1h-7zM19 48h3v1h-3zM23 48h1v1h-1zM27 48h1v1h-1zM29 48h2v1h-2zM32 48h1v1h-1zM34 48h1v1h-1zM36 48h5v1h-5zM44 48h1v1h-1zM46 48h3v1h-3z\" fill=\"#0B1220\"/></svg>";
 var LOGO_SVG = "<svg class=\"dlogo\" viewBox=\"110 110 2530 318\" role=\"img\" aria-label=\"Decentro\" xmlns=\"http://www.w3.org/2000/svg\"><polygon fill=\"currentColor\" points=\"1589.49 315.17 1435.68 121.4 1435.23 120.87 1375.32 120.87 1375.32 417.62 1435.64 417.62 1435.64 223.31 1589.45 417.08 1589.9 417.62 1649.81 417.62 1649.81 120.87 1589.49 120.87 1589.49 315.17\"/><rect fill=\"#096EF2\" x=\"120.6\" y=\"357.11\" width=\"60.28\" height=\"60.28\"/><path fill=\"currentColor\" d=\"M250.46,120.82H120.69v176.27h60.11v-116h68c62.42,0,102.83,34.9,102.83,88.17s-40.41,88.16-102.83,88.16h-7.73v60.25h9.39c96.25,0,162-59.37,162-148.41s-65.77-148.44-162-148.44h0Z\"/><path fill=\"currentColor\" d=\"M2587.03,163.29c-27.04-27.03-64.55-41.85-105.7-41.85s-78.72,14.92-105.78,42c-27.07,27.08-42.04,64.69-42.04,105.81s14.93,78.69,42.04,105.8,64.64,42.01,105.78,42.01,78.72-14.87,105.74-41.85c27.02-26.99,42.04-64.69,42.04-105.95s-14.97-78.9-42.09-105.95l.01-.02ZM2418.6,203.4c16.03-16.67,38.28-25.86,62.69-25.86s46.6,9.19,62.69,25.86c16.09,16.67,24.97,40.13,24.97,65.84s-8.86,49.08-24.97,65.83c-16.1,16.75-38.28,25.86-62.69,25.86s-46.66-9.18-62.69-25.86-24.97-40.13-24.97-65.83,8.87-49.09,24.97-65.84Z\"/><path fill=\"currentColor\" d=\"M1021.78,368.71l1.07,1.17c-1.7,1.91-3.46,3.77-5.28,5.59-24.05,24.05-56.46,38.49-92.31,41.38-4.43.35-8.91.53-13.43.53s-8.91-.18-13.29-.53c-4.49-.36-8.92-.9-13.29-1.61-2.18-.36-4.35-.77-6.49-1.21h-.02c-2.15-.45-4.28-.94-6.38-1.47h-.02c-.79-.2-1.58-.41-2.37-.62-3.15-.85-6.26-1.8-9.33-2.84-.77-.26-1.53-.53-2.3-.8-1.85-.66-3.69-1.36-5.51-2.1-1.21-.5-2.41-1-3.6-1.52,0,0-.01.01-.01,0-1.19-.52-2.37-1.06-3.55-1.61-.787-.367-.79-.367-.01,0-14.71-6.92-28.07-16.23-39.55-27.72-27.11-27.15-42.04-64.75-42.04-105.92s14.97-78.82,42.04-105.93c15.66-15.67,34.81-27.28,56.15-34.3.68-.22,1.38-.44,2.07-.66h.01c2.46-.76,4.95-1.47,7.47-2.12,1.68-.43,3.37-.84,5.07-1.21h.01c5.44-1.2,11-2.12,16.65-2.75,2.26-.25,4.53-.45,6.82-.61,3.79-.26,7.61-.39,11.47-.39.97,0,1.93,0,2.89.02.54.01,1.09.03,1.63.04.86.02,1.72.05,2.57.09.64.02,1.28.05,1.91.09.72.04,1.43.08,2.14.12.14.02.27.02.4.03,2.12.15,4.23.33,6.33.56,1.06.11,2.13.24,3.18.37.9.12,1.79.24,2.68.37,2.27.33,4.52.7,6.75,1.12,1.56.3,3.1.61,4.64.95s3.06.7,4.58,1.08c.76.19,1.52.39,2.27.59,2.27.62,4.51,1.28,6.72,1.98,21.69,6.94,41.15,18.61,57.01,34.48,2.01,2,3.95,4.06,5.81,6.19l-36.33,35.62-.56.48-5.5,5.4c-1.98-2.63-4.12-5.15-6.41-7.52-16.09-16.69-38.28-25.89-62.69-25.89-22.62,0-43.38,7.9-59.06,22.34-.19.17-.37.34-.55.51-1.05.98-2.08,2-3.08,3.04-16.09,16.77-24.96,40.19-24.96,65.91s8.94,49.21,24.96,65.9c.9.94,1.83,1.86,2.77,2.75,15.78,14.96,36.89,23.14,59.92,23.14,24.41,0,46.59-9.12,62.69-25.89,2.23-2.32,4.32-4.77,6.26-7.34l31.49,31.26.54.59,8.95,8.89v-.02Z\"/><polygon fill=\"currentColor\" points=\"1710.09 180.9 1810.42 180.9 1810.42 416.9 1870.7 416.9 1870.7 180.9 1971.03 180.9 1971.03 120.62 1710.09 120.62 1710.09 180.9\"/><path fill=\"currentColor\" d=\"M2273.07,226.87c0-61.16-49.34-106.01-114.55-106.01h-127.21v296.76h60.26v-85.62h45.95c3.62,0,7.36,0,11.06-.34l57.67,85.96h66.82l-64.21-97.33c41.46-16.21,64.21-50.5,64.21-93.42h0ZM2091.59,181.14h64.33c56.97,0,56.97,38.25,56.97,45.73,0,7.93,0,44.81-56.97,44.81h-64.33v-90.54h0Z\"/><polygon fill=\"currentColor\" points=\"532.99 299.14 643.44 299.14 643.44 238.86 532.99 238.86 532.99 181.2 703.17 181.2 703.17 120.62 472.75 120.62 472.75 417.38 703.72 417.38 703.72 357.29 532.99 357.29 532.99 299.14\"/><polygon fill=\"currentColor\" points=\"1144.31 299.14 1254.76 299.14 1254.76 238.86 1144.31 238.86 1144.31 181.2 1314.48 181.2 1314.48 120.62 1084.06 120.62 1084.06 417.38 1315.04 417.38 1315.04 357.29 1144.31 357.29 1144.31 299.14\"/></svg>";
-var S={flow:'decfin',scen:'success',step:0,playing:false,timer:null,auto:null,cd:null,pin:0,rec:null,chunks:[],recMime:'',fx:null};
+var S={flow:'decfin',scen:'success',step:0,playing:false,timer:null,auto:null,cd:null,pin:0,fx:null};
 var TXN='C28CF59D43EA45AAB57D0589505AB7E3', VPA='decfin.rpd@slc', MERCH='AlphaFin', MPRE='alphafinpreprod';
 var PALS={success:{base:'#2FC97A',tint:'#DFF6EA',deep:'#1B8A52'},failure:{base:'#EB5547',tint:'#FCE6E3',deep:'#B5362B'},expired:{base:'#5A6478',tint:'#EAECF2',deep:'#414A5C'}};
 var GLYPH={success:'<path d="M-70 4 L-22 51 L76 -49"/>',
@@ -985,6 +1007,28 @@ D.result=function(st){var r=RTEXT[st];
     '<div class="rres"><div class="mark">'+discMark(st)+'</div>'+
       '<div class="rtl">'+r.t+'</div><div class="rsb">'+r.s+'</div></div>'+
     cardFoot());};
+
+var CB_JSON='{\n  <span class="ck">"callback_attempt"</span>: <span class="num">1</span>,\n  <span class="ck">"callback_txn_id"</span>: <span class="str">"CB20261210000117"</span>,\n  <span class="ck">"consumer_urn"</span>: <span class="str">"D583FBE445A448FE994DD9B9ED62E7C4"</span>,\n  <span class="ck">"callback_timestamp"</span>: <span class="str">"2026-12-10T09:42:11+05:30"</span>,\n  <span class="ck">"transaction_status"</span>: <span class="str">"SUCCESS"</span>,\n  <span class="ck">"transaction_status_description"</span>: <span class="str">"Payment successful"</span>,\n  <span class="ck">"amount"</span>: <span class="num">1.00</span>,\n  <span class="ck">"paid_amount"</span>: <span class="num">1.00</span>,\n  <span class="ck">"decentro_txn_id"</span>: <span class="str">"C28CF59D43EA45AAB57D0589505AB7E3"</span>,\n  <span class="ck">"reference_id"</span>: <span class="str">"RPD-DEMO-8F3C21"</span>,\n  <span class="ck">"bank_reference_number"</span>: <span class="str">"434512789021"</span>,\n  <span class="ck">"npci_txn_id"</span>: <span class="str">"ICI7f2b9c4e8a1d4f6b"</span>,\n  <span class="ck">"collection_type"</span>: <span class="str">"Reverse Penny Drop"</span>,\n  <span class="ck">"payer_name"</span>: <span class="str">"AMIT R KULKARNI"</span>,\n  <span class="ck">"payer_vpa"</span>: <span class="str">"amitrk@okaxis"</span>,\n  <span class="ck">"payee_name"</span>: <span class="str">"AlphaFin"</span>,\n  <span class="ck">"payee_vpa"</span>: <span class="str">"decfin.rpd@slc"</span>,\n  <span class="ck">"transaction_attempt_status"</span>: <span class="str">"SUCCESS"</span>,\n  <span class="ck">"attempt_decentro_txn_id"</span>: <span class="str">"A91B0D7E5C2F43A8B6E4D1C9F7A20B35"</span>,\n  <span class="ck">"transaction_authentication_timestamp"</span>: <span class="str">"2026-12-10T09:42:04+05:30"</span>\n}';
+D.received=function(st){
+  st=st||'success'; var pp=PALS[st], plab={success:'Success',failure:'Failure',expired:'Expired'}[st];
+  var rows=[['Account holder name','AMIT R KULKARNI'],
+            ['UPI ID','amitrk@okaxis'],
+            ['Amount collected','₹1.00'],
+            ['Bank reference number','434512789021'],
+            ['NPCI txn ID','ICI7f2b9c4e8a1d4f6b'],
+            ['Authenticated at','10 Dec 2026, 09:42:04']];
+  var ui=rows.map(function(r){
+    return '<div class="rdet-row"><span class="rdet-k">'+r[0]+'</span>'+
+           '<span class="rdet-v">'+r[1]+'</span></div>';}).join('');
+  return dpage(cardSum()+
+    '<div class="rdet">'+
+      '<div class="rdet-top"><span class="rdet-badge" style="background:'+pp.tint+';color:'+pp.deep+';border-color:'+pp.base+'33;--pill-dot:'+pp.base+'">'+plab+'</span>'+
+        '<div class="rdet-h">Customer Account Verified</div>'+
+        '<div class="rdet-s">Received on the status callback</div></div>'+
+      ui+
+    '</div>'+
+    cardFoot());
+};
 
 /* ───── PHONE ───── */
 var P={};
@@ -1053,34 +1097,83 @@ P.expired=function(){
       '<p class="pp" style="max-width:210px">The verification link was valid for 15 minutes. A fresh Intent API call issues a new link.</p></div>'+
       '<button class="cta">'+ico('refresh')+' Request a new link</button></div></div>';};
 
+/* ───── DEV CONSOLE ───── */
+function K(t){return '<span class="ck">'+t+'</span>';}
+var DEV={
+ create:{req:'<span class="mth">POST</span> <span class="str">https://staging.api.decentro.tech/v3/payments/rpd/intent</span>\n'+
+   '<span class="cm">client_id: ••••   client_secret: ••••</span>\n\n{\n'+
+   '  '+K('"reference_id"')+': <span class="str">"RPD-DEMO-8F3C21"</span>,\n'+
+   '  '+K('"consumer_urn"')+': <span class="str">"D583FBE445A448FE994DD9B9ED62E7C4"</span>,\n'+
+   '  '+K('"expiry_time"')+': <span class="num">15</span>,\n'+
+   '  '+K('"generate_qr"')+': <span class="num">true</span>\n}',
+  res:'{\n'+
+   '  '+K('"decentro_txn_id"')+': <span class="str">"C28CF59D43EA45AAB57D0589505AB7E3"</span>,\n'+
+   '  '+K('"api_status"')+': <span class="str">"SUCCESS"</span>,\n'+
+   '  '+K('"message"')+': <span class="str">"Validation link created successfully"</span>,\n'+
+   '  '+K('"response_key"')+': <span class="str">"success_validation_link_created"</span>,\n'+
+   '  '+K('"validation_link"')+': <span class="str">"https://decpay.in/pay/link/nrpeljxzva"</span>\n}'},
+ scan:{req:'<span class="cm">// No call. The payer scans the QR; the intent is handled\n// entirely by their UPI app.</span>',
+  res:'<span class="cm">// Nothing returned yet.</span>'},
+ uris:{req:'<span class="cm">// Same intent, with the PSP deep links requested</span>\n{\n'+
+   '  '+K('"generate_psp_uri"')+': <span class="num">true</span>\n}',
+  res:'{\n'+
+   '  '+K('"validation_link"')+': <span class="str">"https://decpay.in/pay/link/nrpeljxzva"</span>,\n'+
+   '  '+K('"gpay_uri"')+':     <span class="str">"…?app=gpay"</span>,\n'+
+   '  '+K('"phonepe_uri"')+':  <span class="str">"…?app=phonepe"</span>,\n'+
+   '  '+K('"paytm_uri"')+':    <span class="str">"…?app=paytm"</span>\n}'},
+ auth:{req:'<span class="cm">// The payer authorises with their UPI PIN.\n// Decentro pulls ₹1 over UPI. No merchant involvement.</span>',
+  res:'<span class="cm">// Nothing is returned until the PIN is accepted.</span>'},
+ pending:{req:'<span class="mth">GET</span> <span class="str">/v3/payments/transaction/status?decentro_txn_id=C28CF59D…</span>',
+  res:'{\n  '+K('"transaction_status"')+': <span class="str">"PENDING"</span>,\n'+
+   '  '+K('"message"')+': <span class="str">"Transaction in progress"</span>\n}'},
+ status:{req:'<span class="mth">GET</span> <span class="str">/v3/payments/transaction/status?decentro_txn_id=C28CF59D…</span>',
+  res:'{\n  '+K('"transaction_status"')+': <span class="str">"SUCCESS"</span>,\n'+
+   '  '+K('"transaction_status_description"')+': <span class="str">"Payment successful"</span>,\n'+
+   '  '+K('"paid_amount"')+': <span class="num">1.00</span>\n}'},
+ callback:{req:'<span class="cm">// Decentro POSTs this to your configured endpoint.\n// Headers: your_custom_key_1, your_custom_key_2</span>\n\n'+
+   '<span class="mth">POST</span> <span class="str">https://alphafin.example.com/decentro/callback</span>',
+  res:CB_JSON+'\n\n<span class="cm">// Documented but NOT sent on a UPI intent:</span>\n<span class="cm">//   payer_account_number, payer_account_ifsc</span>\n<span class="cm">//   -> virtual-account collections only, if the bank supplies them.</span>\n<span class="cm">// payer_name is sent only when the partner bank provides it.</span>\n<span class="cm">// Get Transaction Status returns no payer identity at all --</span>\n<span class="cm">// the callback is the only documented source.</span>'},
+ failed:{req:'<span class="cm">// Status callback — authorisation declined</span>',
+  res:'{\n  '+K('"transaction_status"')+': <span class="str">"FAILED"</span>,\n'+
+   '  '+K('"error_key"')+': <span class="str">"error_at_payer_psp"</span>,\n'+
+   '  '+K('"payer_name"')+': <span class="num">null</span>\n}'},
+ expired:{req:'<span class="cm">// Payer reached the link after expiry_time</span>',
+  res:'{\n  '+K('"transaction_status"')+': <span class="str">"EXPIRED"</span>,\n'+
+   '  '+K('"bank_reference_number"')+': <span class="num">null</span>\n}'}
+};
+
 /* ───── STEPS ───── */
 function steps(){
   var hosted=FLOW[S.flow].hosted, page=hosted?'Decentro page':MERCH+' page';
   if(S.scen==='expired') return [
-    {t:'QR on desktop',s:page,d:function(){return D.qr(false);},p:null,phone:false,dev:'desktop',dwell:3000,
+    {t:'QR on desktop',s:page,d:function(){return D.qr(false);},p:null,phone:false,dev:'desktop',dwell:3000,c:'create',
      cap:'The desktop shows the ₹1 verification QR. Nothing has happened yet.'},
-    {t:'Opened late',s:'Link expired',d:function(){return D.result('expired');},p:P.expired,phone:true,dev:'phone',dwell:4000,
+    {t:'Opened late',s:'Link expired',d:function(){return D.result('expired');},p:P.expired,phone:true,dev:'phone',dwell:4000,c:'expired',
      cap:hosted?'<b>Decfin URI:</b> Decentro serves the expiry screen on both surfaces.'
                :'<b>Naked URI:</b> no Decentro page exists, so '+MERCH+' has to detect the dead intent and build this state.'}
   ];
   var fail=S.scen==='failed';
-  return [
-    {t:'QR on desktop',s:page,d:function(){return D.qr(false);},p:null,phone:false,dev:'desktop',dwell:3200,
+  var out=[
+    {t:'QR on desktop',s:page,d:function(){return D.qr(false);},p:null,phone:false,dev:'desktop',dwell:3200,c:'create',
      cap:'The desktop shows the ₹1 verification QR. Nothing has happened yet.'},
-    {t:'Payer scans',s:'Phone picks up the QR',d:function(){return D.qr(false);},p:P.scan,phone:true,dev:'phone',dwell:2000,auto:2000,
+    {t:'Payer scans',s:'Phone picks up the QR',d:function(){return D.qr(false);},p:P.scan,phone:true,dev:'phone',dwell:2000,auto:2000,c:'scan',
      cap:'The payer brings their phone to the screen and scans with any UPI app.'},
-    {t:'Payment options',s:'UPI app picker',d:function(){return D.qr(true);},p:P.paypage,phone:true,dev:'phone',dwell:3600,
+    {t:'Payment options',s:'UPI app picker',d:function(){return D.qr(true);},p:P.paypage,phone:true,dev:'phone',dwell:3600,c:'uris',
      cap:hosted?'<b>Decfin URI:</b> Decentro hosts the page and the app list. Nothing to build on the merchant side.'
                :'<b>Naked URI:</b> '+MERCH+' renders the QR and chooser from the raw <code>upi://</code> intent.'},
-    {t:'UPI PIN',s:'Payer authorises',d:function(){return D.qr(true);},p:P.pin,phone:true,dev:'phone',dwell:3600,
+    {t:'UPI PIN',s:'Payer authorises',d:function(){return D.qr(true);},p:P.pin,phone:true,dev:'phone',dwell:3600,c:'auth',
      cap:'Tap the keypad to fill the PIN. This is the only point the payer authenticates.'},
-    {t:fail?'Declined':'Paid',s:'Decentro status animation',d:function(){return D.qr(true);},p:'FX',phone:true,dev:'phone',dwell:8500,
+    {t:fail?'Declined':'Paid',s:'Decentro status animation',d:function(){return D.qr(true);},p:'FX',phone:true,dev:'phone',dwell:8500,c:'pending',
      cap:''},
     {t:fail?'Desktop fails':'Desktop confirms',s:fail?'Payment Failed':'Payment Successful',
-     d:function(){return D.result(fail?'failure':'success');},p:null,phone:false,dev:'desktop',dwell:4200,
+     d:function(){return D.result(fail?'failure':'success');},p:null,phone:false,dev:'desktop',dwell:4200,c:fail?'failed':'status',
      cap:fail?'The phone drops away and the desktop flips to Payment Failed. The link stays retryable until expiry.'
-             :'The phone drops away and the desktop flips to Payment Successful. The verified name and account reach the merchant on the callback, never on screen.'}
+             :'The phone drops away and the desktop flips to Payment Successful. Nothing sensitive is shown on screen.'}
   ];
+  if(!fail) out.push({t:'Data received',s:'Customer Account Verified',d:function(){return D.received(fail?'failure':'success');},p:null,phone:false,
+    dev:'desktop',dwell:6500,c:'callback',
+    cap:'Decentro POSTs the status callback to the merchant. The fetched identity lands in the dashboard on the left; the raw payload is on the right.'});
+  return out;
 }
 
 /* ───── PAYFX on the phone ───── */
@@ -1106,19 +1199,6 @@ function runFx(st){
 }
 
 /* ───── RENDER ───── */
-function fitFilm(){
-  if(!document.body.classList.contains('recmode')) return;
-  var vw=window.innerWidth, vh=window.innerHeight;
-  var ds=$('dscreen'), dp=ds.querySelector('.dpage');
-  if(dp){var k=Math.min(vw/1280,vh/800);
-    dp.style.transform='scale('+k+')'; ds.style.width=(1280*k)+'px'; ds.style.height=(800*k)+'px';}
-  $('phone').style.setProperty('--pk', Math.min(vw*0.92/286, vh*0.94/548));
-}
-function unfitFilm(){var ds=$('dscreen');ds.style.width='';ds.style.height='';
-  var dp=ds.querySelector('.dpage'); if(dp)dp.style.transform='';
-  $('phone').style.removeProperty('--pk');}
-window.addEventListener('resize',fitFilm);
-
 function render(){
   var list=steps(); if(S.step>=list.length)S.step=list.length-1;
   var cur=list[S.step];
@@ -1133,7 +1213,9 @@ function render(){
   document.body.classList.toggle('film-desktop',cur.dev!=='phone');
   clearTimeout(S.auto);
   if(cur.auto && !S.playing) S.auto=setTimeout(function(){go(1);},cur.auto);
-  $('caption').innerHTML=cur.cap;
+  var dv=DEV[cur.c]||{req:'',res:''};
+  $('dpReq').innerHTML=dv.req; $('dpRes').innerHTML=dv.res;
+  $('dpCtx').textContent=(S.flow==='decfin'?'Decfin URI':'Naked URI')+' · '+cur.t;
   $('stepList').innerHTML=list.map(function(st,i){
     var cls=i===S.step?'step on':(i<S.step?'step done':'step');
     return '<div class="'+cls+'" data-i="'+i+'"><span class="n">'+(i<S.step?'✓':(i+1))+'</span>'+
@@ -1141,7 +1223,7 @@ function render(){
   $('stepCount').textContent=(S.step+1)+' of '+list.length;
   $('backBtn').disabled=S.step===0; $('nextBtn').disabled=S.step===list.length-1;
   $('flowDesc').innerHTML=FLOW[S.flow].desc;
-  bindDesktop(); bindScreen(); startCountdown(); fitFilm();
+  bindDesktop(); bindScreen(); startCountdown();
 }
 function bindDesktop(){
   var qr=$('dscreen').querySelector('.rqr');
@@ -1193,89 +1275,6 @@ function play(done){
   S.timer=setTimeout(tick,steps()[0].dwell||3000);
 }
 function stop(){S.playing=false;clearTimeout(S.timer);clearTimeout(S.auto);$('playLbl').textContent='Play walkthrough';$('playBtn').classList.remove('on');}
-var toastT;
-function toast(m,ms,action){
-  var t=$('toast');
-  t.innerHTML='<span>'+m+'</span>'+(action?'<button class="tbtn" id="toastAct">'+action.label+'</button>':'');
-  t.classList.add('show');
-  if(action){var bn=$('toastAct'); if(bn) bn.onclick=function(){action.fn();t.classList.remove('show');};}
-  clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},ms||5200);
-}
-function openStandalone(){ try{ window.open(location.href,'_blank','noopener'); }catch(e){} }
-function pickMime(){var w=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];
-  for(var i=0;i<w.length;i++){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(w[i]))return w[i];}catch(e){}}return'';}
-var dlCap,dlTried=false;
-async function getDl(){if(dlTried)return dlCap;dlTried=true;
-  try{dlCap=(window.claude&&claude.use)?await claude.use('downloads'):null;}catch(e){dlCap=null;}return dlCap;}
-async function saveFile(blob,name,isMp4){
-  var note=isMp4?'Saved <b>'+name+'</b>.':'Saved <b>'+name+'</b> — this browser could not mux MP4. Convert it, or record in Safari for MP4 directly.';
-  var cap=await getDl();
-  if(cap){try{await cap.save({filename:name,data:blob});toast(note,7000);}
-    catch(err){var c=err&&err.code;
-      if(c==='declined')toast('Save cancelled — the recording was discarded.');
-      else if(c==='rate_limited')toast('A save prompt is already open. Try again in a moment.');
-      else toast('Could not save the recording here'+(c?' ('+c+')':'')+'. Open the demo in its own tab and record again.',7000);}
-    return;}
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
-  document.body.appendChild(a);a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);toast(note,7000);
-}
-async function startRec(){
-  if(S.rec){stopRec();return;}
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.MediaRecorder){
-    toast('Screen capture is unavailable here. Open the demo in its own tab, or run <b>Play walkthrough</b> and capture with your OS recorder.',14000,
-          {label:'Open in a new tab',fn:openStandalone});return;}
-  stop();
-  var stream;
-  try{stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:false});}
-  catch(err){
-    var nm=(err&&err.name)||'', msg=((err&&err.message)||'');
-    if(nm==='NotAllowedError' && /permission|policy|disallow/i.test(msg)){
-      toast('This embedded panel does not allow screen capture. Open the demo in its own tab and the recorder works there.',14000,
-            {label:'Open in a new tab',fn:openStandalone});
-    } else if(nm==='NotAllowedError'){
-      toast('Screen sharing was cancelled. Hit record again and choose <b>this tab</b> when the browser asks.',8000);
-    } else {
-      toast('Screen capture could not start'+(nm?' ('+nm+')':'')+'. Try the demo in its own tab.',12000,
-            {label:'Open in a new tab',fn:openStandalone});
-    }
-    return;}
-  S.recMime=pickMime();
-  try{S.rec=new MediaRecorder(stream,S.recMime?{mimeType:S.recMime,videoBitsPerSecond:6000000}:{});}
-  catch(e){try{S.rec=new MediaRecorder(stream);S.recMime='';}catch(e2){toast('Could not start the recorder.');stream.getTracks().forEach(function(t){t.stop();});return;}}
-  S.chunks=[];
-  S.rec.ondataavailable=function(e){if(e.data&&e.data.size)S.chunks.push(e.data);};
-  S.rec.onstop=function(){
-    stream.getTracks().forEach(function(t){t.stop();});
-    var isMp4=(S.recMime||'').indexOf('mp4')>-1;
-    saveFile(new Blob(S.chunks,{type:S.recMime||'video/webm'}),'penny-pull-demo.'+(isMp4?'mp4':'webm'),isMp4);
-    S.rec=null;document.body.classList.remove('recmode');unfitFilm();
-    $('recBtn').classList.remove('rec');
-    $('recBtn').innerHTML='<span class="sq-rec"></span><span id="recLbl">Record walkthrough</span>';
-    syncRecBtn();};
-  stream.getVideoTracks()[0].addEventListener('ended',function(){if(S.rec&&S.rec.state!=='inactive')stopRec();});
-  document.body.classList.add('recmode'); fitFilm();
-  $('recBtn').classList.add('rec');
-  $('recBtn').innerHTML='<span class="rdot"></span><span id="recLbl">Stop &amp; save</span>';
-  syncRecBtn();
-  S.rec.start();
-  setTimeout(function(){play(function(){stopRec();});},700);
-}
-function stopRec(){if(S.rec&&S.rec.state!=='inactive'){stop();S.rec.stop();}}
-function captureAllowed(){
-  if(!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia&&window.MediaRecorder)) return false;
-  try{
-    var fp=document.featurePolicy||document.permissionsPolicy;
-    if(fp&&fp.allowsFeature) return fp.allowsFeature('display-capture');
-  }catch(e){}
-  return true;
-}
-function syncRecBtn(){
-  var ok=captureAllowed(), b=$('recBtn');
-  if(ok){ b.innerHTML='<span class="sq-rec"></span><span id="recLbl">Record walkthrough</span>'; b.onclick=startRec; b.title=''; }
-  else { b.innerHTML='<span class="sq-rec"></span><span id="recLbl">Record in a new tab</span>'; b.onclick=openStandalone;
-         b.title='This embedded panel blocks screen capture — the recorder works in a standalone tab'; }
-}
 
 $('flowSeg').onclick=function(e){var b=e.target.closest('button');if(b){stop();setFlow(b.dataset.flow);}};
 $('scenSeg').onclick=function(e){var b=e.target.closest('button');if(b){stop();setScen(b.dataset.scen);}};
@@ -1283,12 +1282,14 @@ $('stepList').onclick=function(e){var d=e.target.closest('.step');if(d){stop();S
 $('nextBtn').onclick=function(){stop();go(1);};
 $('backBtn').onclick=function(){stop();go(-1);};
 $('playBtn').onclick=function(){play();};
-$('recStop').onclick=stopRec;
-syncRecBtn();
+$('devBtn').onclick=function(){
+  var on=$('devPanel').classList.toggle('on');
+  $('devBtn').classList.toggle('on',on);
+};
 
 document.addEventListener('keydown',function(e){
   if(e.key==='ArrowRight'){stop();go(1);} if(e.key==='ArrowLeft'){stop();go(-1);}
-  if(e.key==='Escape'&&S.rec)stopRec();});
+});
 $('brandLogo').innerHTML=LOGO_SVG;
 render();
 
